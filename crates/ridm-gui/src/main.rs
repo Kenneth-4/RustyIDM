@@ -26,11 +26,20 @@ fn main() -> eframe::Result {
         .and_then(|u| u.download_dir().map(PathBuf::from))
         .unwrap_or_else(|| PathBuf::from("."));
 
+    let mut viewport = egui::ViewportBuilder::default()
+        .with_inner_size([980.0, 640.0])
+        .with_min_inner_size([760.0, 480.0]);
+
+    // We embed a 64x64 RGBA PNG directly in the binary so the window/taskbar
+    // shows our app icon without external asset files, falling back cleanly
+    // to the default icon if PNG decoding ever fails.
+    if let Ok(icon) = eframe::icon_data::from_png_bytes(include_bytes!("../../../assets/icon.png")) {
+        viewport = viewport.with_icon(std::sync::Arc::new(icon));
+    }
+
     let options = eframe::NativeOptions {
         renderer: eframe::Renderer::Glow,
-        viewport: egui::ViewportBuilder::default()
-            .with_inner_size([980.0, 640.0])
-            .with_min_inner_size([760.0, 480.0]),
+        viewport,
         ..Default::default()
     };
 
