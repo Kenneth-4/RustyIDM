@@ -1,0 +1,12 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/ridm-core",
+    "crates/ridm-gui",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/Kenneth-4/R-IDM"

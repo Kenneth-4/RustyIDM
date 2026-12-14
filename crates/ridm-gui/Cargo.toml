@@ -1,0 +1,20 @@
+[package]
+name = "ridm-gui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "ridm"
+path = "src/main.rs"
+
+[dependencies]
+ridm-core = { path = "../ridm-core" }
+eframe = { version = "0.38", default-features = false, features = ["glow", "default_fonts", "system_fonts", "clipboard", "links"] }
+egui = "0.38"
+winit = "0.30"
+tokio = { version = "1", features = ["rt-multi-thread"] }
+rfd = "0.18"
+open = "5"
+directories = "6"
