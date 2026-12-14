@@ -2,9 +2,9 @@
   <img src="assets/logo.png" alt="R-IDM Logo" width="160" />
 </p>
 
-<h1 align="center">RustyIDM — Rust Internet Download Manager</h1>
+<h1 align="center">RustyIDM — Internet Download Manager build with RUST</h1>
 
-R-IDM is a multi-segment HTTP/HTTPS download manager written in pure Rust (`tokio` + `egui`/`eframe`). We built it to capture the core speed mechanism of classic IDM—dynamic byte-range splitting with work-stealing—inside a memory-safe, single-binary desktop application.
+RustyIDM is a multi-segment HTTP/HTTPS download manager written in pure Rust (`tokio` + `egui`/`eframe`). We built it to capture the core speed mechanism of classic IDM—dynamic byte-range splitting with work-stealing—inside a memory-safe, single-binary desktop application.
 
 ## Architecture
 
